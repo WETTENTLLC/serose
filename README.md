@@ -55,3 +55,10 @@ Connect the GitHub repo to Cloudflare Pages. Future GitHub pushes can deploy aut
 - Do not promise venue admission, VIP access, reservations, pricing, alcohol service, or availability until confirmed in writing by the applicable venue or provider.
 - Confirm the 21+ process with each venue. Require valid government-issued ID where applicable, and do not collect or store ID images in the inquiry form.
 - Test the form, consent checkboxes, mobile layout, keyboard navigation, color contrast, contact email, and the deployed HTTPS domain before publishing QR codes or ads.
+
+
+## Inquiry routing and delivery notes
+- The booking form routes standard experience-planning inquiries to the configured Google Form.
+- Private entertainment requests are marked as **Private Entertainment — Manual Review** in the existing notes response so the owner can screen them separately. This is an inquiry only, not an approval, booking, or statement that an activity is licensed.
+- Google Forms submissions use a cross-origin `no-cors` request. The browser cannot read Google's response, so the website cannot independently confirm that Google recorded a submission. Enable response notifications in Google Forms and verify a test row in the linked response sheet before advertising the form.
+- The website does not collect payment or confirm reservations. SEROSE must manually confirm availability, venue/provider terms, legal requirements and any pricing before accepting a booking.
