@@ -42,6 +42,7 @@ function App(){
   const [dinner,setDinner]=useState('Maybe')
   const [submitted,setSubmitted]=useState(false)
   const [submitError,setSubmitError]=useState('')
+  const [requestType,setRequestType]=useState('Experience Planning')
   const selectedClub=useMemo(()=>clubPlans.find(p=>p.n===clubs),[clubs])
   const scrollTo=(id)=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'});setMenuOpen(false)}
   const handleSubmit=async(e)=>{
@@ -49,8 +50,10 @@ function App(){
     const form=e.currentTarget
     setSubmitError('')
     setSubmitted('sending')
+    const formValues=Object.fromEntries(new FormData(form).entries())
     const requestFields={
-      ...Object.fromEntries(new FormData(form).entries()),
+      ...formValues,
+      notes:[`Request type: ${requestType}`,formValues.notes].filter(Boolean).join('\\n\\n'),
       nightlifeExperience:`${clubs} ${clubs===1?'Club':'Clubs'}`,
       preferredVibe:vibe,
       occasion,
@@ -201,7 +204,7 @@ function App(){
       <section id="private-entertainment" className="section private-section"><div className="container split">
         <div><SectionTitle eyebrow="SEPARATE REQUEST PATH" title="Private Entertainment — Available by Request" copy="Private entertainment requests are reviewed individually and may only be confirmed where the performer, venue and activity comply with applicable licensing and local requirements."/>
           <p className="private-copy">Private entertainment is not included in standard nightlife packages or the Build Your Night flow. A request is not an approval or booking. The performer, property owner, venue, licensing requirements and local jurisdiction must all be considered before anything is confirmed.</p>
-          <button className="btn-primary" onClick={()=>scrollTo('plan')}>Submit A Review Request <ArrowRight size={18}/></button>
+          <button className="btn-primary" onClick={()=>{setRequestType('Private Entertainment — Manual Review');scrollTo('plan')}}>Submit A Review Request <ArrowRight size={18}/></button>
         </div>
         <div className="private-boundary"><ShieldCheck size={32}/><h3>Reviewed Separately</h3><p>No sexual services are offered. SEROSE will decline requests that cannot be lawfully and safely provided.</p></div>
       </div></section>
@@ -210,6 +213,7 @@ function App(){
         <SectionTitle eyebrow="START HERE" title="Plan Your SEROSE Experience" copy="Tell us what you want. We’ll use this to shape the right experience for your group."/>
         <form className="plan-form" onSubmit={handleSubmit}>
           <div className="form-grid">
+            <label className="full-span"><span>What are you contacting SEROSE about?</span><select value={requestType} onChange={e=>setRequestType(e.target.value)}><option>Experience Planning</option><option>Private Entertainment — Manual Review</option></select><small className="booking-note">Private entertainment inquiries are reviewed individually. Submitting a request does not confirm availability or approval.</small></label>
             <label><span>Name</span><input required name="name" placeholder="Your name"/></label>
             <label><span>Phone</span><input required name="phone" type="tel" placeholder="(775) 555-0000"/></label>
             <label><span>Email</span><input required name="email" type="email" placeholder="you@example.com"/></label>
@@ -239,7 +243,7 @@ function App(){
           </div>
           {submitted==='sending'&&<div className="success sending" role="status">Sending your request to SEROSE...</div>}
           <div className="form-footer"><div className="request-summary"><span>REQUEST SUMMARY</span><strong>{occasion} • {clubs} {clubs===1?'Club':'Clubs'} • {vibe} • {budget}</strong></div><div className="submit-wrap"><button className="btn-primary submit" type="submit" disabled={submitted==='sending'}>{submitted==='sending'?'Sending...':<>Request My SEROSE Experience <ArrowRight size={18}/></>}</button><p className="booking-note">SEROSE provides professional hospitality and experience coordination. No sexual services are offered. Certain entertainment, transportation and venue services are provided only where legally permitted and properly licensed.</p></div></div>
-          {submitted==='sent'&&<div className="success"><Check/> Request sent. SEROSE can now follow up with the guest.</div>}
+          {submitted==='sent'&&<div className="success" role="status"><Check/> Your browser submitted the inquiry to the SEROSE Google Form. Google Forms does not provide a delivery receipt to this page, so this screen cannot independently verify that the response was recorded. If you need to confirm receipt, email <a href={`mailto:${SEROSE_CONFIG.contactEmail}`}>{SEROSE_CONFIG.contactEmail}</a>.</div>}
           {submitted==='setup'&&<div className="success setup"><Check/> The form is built and ready. Add the Google Form action and entry mappings in <b>src/config.js</b> to start receiving requests.</div>}
           {submitted==='error'&&<div className="success error" role="alert">We couldn't send the request. {submitError || 'Please try again or contact SEROSE directly.'}</div>}
         </form>
