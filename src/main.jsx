@@ -53,7 +53,7 @@ function App(){
     const formValues=Object.fromEntries(new FormData(form).entries())
     const requestFields={
       ...formValues,
-      notes:[`Request type: ${requestType}`,formValues.notes].filter(Boolean).join('\\n\\n'),
+      notes:[`Request type: ${requestType}`,formValues.notes].filter(Boolean).join('\n\n'),
       nightlifeExperience:`${clubs} ${clubs===1?'Club':'Clubs'}`,
       preferredVibe:vibe,
       occasion,
