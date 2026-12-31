@@ -21,7 +21,7 @@ const clubPlans = [
   { n:4, title:'FOUR STOPS', sub:'The complete club-hopping experience.', time:'All Out' },
 ]
 const vibes = ['Luxury','Hip-Hop / R&B','Dance','Latin','Lounge','Mixed','Surprise Us']
-const occasions = ['Bachelor Party','Bachelorette Party','Birthday','Couples Night','Friends Trip','Corporate Group','Vacation','Catering / Food Service','Home / Apartment Cleaning','Airbnb Turnover Cleaning','Special Occasion','Other']
+const occasions = ['Bachelor Party','Bachelorette Party','Birthday','Couples Night','Friends Trip','Corporate Group','Vacation','Special Occasion','Other']
 const budgets = ['$75–$125','$125–$200','$200–$300','$300–$500','$500+']
 const dayExperiences = ['Golf','Brunch','Pool / Resort Day','Spa','Shopping','Lake Tahoe','Outdoor Activities','Dining','City Exploration','Casino Experience','Special Event','Custom Activity']
 
@@ -180,9 +180,9 @@ function App(){
       <section id="services" className="section lifestyle-section"><div className="container">
         <SectionTitle eyebrow="LIFESTYLE SERVICES" title="More Ways SEROSE Can Take Care of the Details." copy="Beyond outings and concierge planning, SEROSE also offers food catering and cleaning services for homes, apartments and short-term rentals. Tell us what you need and we’ll follow up about scope, availability and pricing."/>
         <div className="experience-grid">
-          <article className="experience-card"><div className="icon-box"><Utensils/></div><h3>Food Catering</h3><p>Food catering for celebrations, private gatherings, group events and special occasions. Menus, guest counts, service details and pricing are confirmed with you before booking.</p><button onClick={()=>{setRequestType('Food Catering & Event Service');setOccasion('Catering / Food Service');scrollTo('plan')}}>Request Catering <ArrowRight size={15}/></button></article>
-          <article className="experience-card"><div className="icon-box"><Home/></div><h3>Home & Apartment Cleaning</h3><p>Cleaning services for houses and apartments. Share the property size, type of cleaning requested and preferred schedule so SEROSE can review the job and provide a quote.</p><button onClick={()=>{setRequestType('Home & Apartment Cleaning');setOccasion('Home / Apartment Cleaning');scrollTo('plan')}}>Request Cleaning <ArrowRight size={15}/></button></article>
-          <article className="experience-card"><div className="icon-box"><BedDouble/></div><h3>Airbnb & Rental Turnovers</h3><p>Turnover cleaning for Airbnb and other short-term rental properties between guest stays. Service scope and timing are arranged with the property owner or manager.</p><button onClick={()=>{setRequestType('Airbnb / Short-Term Rental Cleaning');setOccasion('Airbnb Turnover Cleaning');scrollTo('plan')}}>Request Turnover Service <ArrowRight size={15}/></button></article>
+          <article className="experience-card"><div className="icon-box"><Utensils/></div><h3>Food Catering</h3><p>Food catering for celebrations, private gatherings, group events and special occasions. Menus, guest counts, service details and pricing are confirmed with you before booking.</p><button onClick={()=>{setRequestType('Food Catering & Event Service');setOccasion('Other');scrollTo('plan')}}>Request Catering <ArrowRight size={15}/></button></article>
+          <article className="experience-card"><div className="icon-box"><Home/></div><h3>Home & Apartment Cleaning</h3><p>Cleaning services for houses and apartments. Share the property size, type of cleaning requested and preferred schedule so SEROSE can review the job and provide a quote.</p><button onClick={()=>{setRequestType('Home & Apartment Cleaning');setOccasion('Other');scrollTo('plan')}}>Request Cleaning <ArrowRight size={15}/></button></article>
+          <article className="experience-card"><div className="icon-box"><BedDouble/></div><h3>Airbnb & Rental Turnovers</h3><p>Turnover cleaning for Airbnb and other short-term rental properties between guest stays. Service scope and timing are arranged with the property owner or manager.</p><button onClick={()=>{setRequestType('Airbnb / Short-Term Rental Cleaning');setOccasion('Other');scrollTo('plan')}}>Request Turnover Service <ArrowRight size={15}/></button></article>
         </div>
       </div></section>
 
@@ -240,7 +240,7 @@ function App(){
       <section id="private-entertainment" className="section private-section"><div className="container split">
         <div><SectionTitle eyebrow="SEPARATE REQUEST PATH" title="Private Entertainment — Available by Request" copy="Private entertainment requests are reviewed individually and may only be confirmed where the performer, venue and activity comply with applicable licensing and local requirements."/>
           <p className="private-copy">Private entertainment is not included in standard nightlife packages or the Build Your Night flow. A request is not an approval or booking. The performer, property owner, venue, licensing requirements and local jurisdiction must all be considered before anything is confirmed.</p>
-          <button className="btn-primary" onClick={()=>{setRequestType('Private Entertainment — Manual Review');scrollTo('plan')}}>Submit A Review Request <ArrowRight size={18}/></button>
+          <button className="btn-primary" onClick={()=>{setRequestType('Private Entertainment — Manual Review');setOccasion('Other');scrollTo('plan')}}>Submit A Review Request <ArrowRight size={18}/></button>
         </div>
         <div className="private-boundary"><ShieldCheck size={32}/><h3>Reviewed Separately</h3><p>No sexual services are offered. SEROSE will decline requests that cannot be lawfully and safely provided.</p></div>
       </div></section>
@@ -253,7 +253,7 @@ function App(){
         </div>
         <form className="plan-form" onSubmit={handleSubmit}>
           <div className="form-grid">
-            <label className="full-span"><span>What are you contacting SEROSE about?</span><select value={requestType} onChange={e=>{const next=e.target.value;setRequestType(next);if(next==='Food Catering & Event Service')setOccasion('Catering / Food Service');else if(next==='Home & Apartment Cleaning')setOccasion('Home / Apartment Cleaning');else if(next==='Airbnb / Short-Term Rental Cleaning')setOccasion('Airbnb Turnover Cleaning');else if(next==='Experience Planning')setOccasion('Bachelorette Party')}}><option>Experience Planning</option><option>Food Catering & Event Service</option><option>Home & Apartment Cleaning</option><option>Airbnb / Short-Term Rental Cleaning</option><option>Private Entertainment — Manual Review</option></select><small className="booking-note">Private entertainment inquiries are reviewed individually. Submitting a request does not confirm availability or approval.</small></label>
+            <label className="full-span"><span>What are you contacting SEROSE about?</span><select value={requestType} onChange={e=>{const next=e.target.value;setRequestType(next);if(next==='Experience Planning')setOccasion('Bachelorette Party');else setOccasion('Other')}}><option>Experience Planning</option><option>Food Catering & Event Service</option><option>Home & Apartment Cleaning</option><option>Airbnb / Short-Term Rental Cleaning</option><option>Private Entertainment — Manual Review</option></select><small className="booking-note">Private entertainment inquiries are reviewed individually. Submitting a request does not confirm availability or approval.</small></label>
             <label><span>Name</span><input required name="name" placeholder="Your name"/></label>
             <label><span>Phone</span><input required name="phone" type="tel" placeholder="(775) 555-0000"/></label>
             <label><span>Email</span><input required name="email" type="email" placeholder="you@example.com"/></label>
