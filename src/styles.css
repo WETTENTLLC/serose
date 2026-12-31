@@ -26,3 +26,43 @@ footer{background:#050505;padding:55px 0 25px;border-top:1px solid rgba(255,255,
 .consent-block{margin-top:24px;padding:18px;background:#0a0a0a;border:1px solid rgba(255,255,255,.09)}.consent{display:flex;align-items:flex-start;gap:10px;color:#bdb7ad;font-size:.82rem;line-height:1.55}.consent+.consent{margin-top:12px}.consent input{accent-color:var(--gold);margin-top:3px}.consent-block p{color:#827c73;font-size:.75rem;line-height:1.6;margin:14px 0 0}.policy-section{background:#14120f}.policy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.policy-grid article{border:1px solid rgba(255,255,255,.1);padding:26px;background:#0f0f0f}.policy-grid h3{font-family:Georgia,serif;color:#f1d58b;font-size:1.5rem;margin:14px 0 10px}.policy-grid p{color:#aaa49a;line-height:1.7;font-size:.88rem;margin:0}@media(max-width:640px){.policy-grid{grid-template-columns:1fr}}
 .submit-wrap{width:min(100%,420px)}.booking-note{color:#8f897f;font-size:.72rem;line-height:1.55;margin:10px 0 0}.submit-wrap .submit{width:100%}
 .notice-band{display:flex;align-items:flex-start;gap:14px;margin:0 0 20px;padding:18px 20px;border:1px solid rgba(213,171,80,.35);background:#17140e}.notice-band>svg{color:var(--gold);flex:0 0 auto}.notice-band strong{color:#f1d58b}.notice-band p{color:#aaa49a;font-size:.82rem;line-height:1.6;margin:5px 0 0}.standards-section{background:#0f0f0f}.standards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.standards-grid article{padding:28px;border:1px solid rgba(255,255,255,.1);background:#121212}.standards-grid h3{font-family:Georgia,serif;color:#f1d58b;font-size:1.5rem;margin:14px 0 10px}.standards-grid p,.private-copy{color:#aaa49a;line-height:1.75;font-size:.92rem}.jurisdiction-note{margin-top:18px;padding:20px;border-left:2px solid var(--gold);background:#17140e}.jurisdiction-note strong{color:#f1d58b}.jurisdiction-note p{color:#aaa49a;line-height:1.65;margin:7px 0 0}.private-section{background:#efe8dc;color:#111}.private-section .section-title p,.private-copy{color:#4d4a45}.private-boundary{padding:34px;border:1px solid #c5b79c;background:#f5efe6}.private-boundary>svg{color:#87652e}.private-boundary h3{font-family:Georgia,serif;font-size:2rem;margin:16px 0 10px}.private-boundary p{color:#5c5851;line-height:1.7}.footer-grid small{display:block;color:#817c74;font-size:.7rem;line-height:1.5;margin-top:12px;max-width:220px}
+
+
+/* Lifestyle services, booking deposit and persistent contact widget */
+.lifestyle-section{background:linear-gradient(180deg,#11100d,#0b0b0b)}
+.payment-policy-card{display:flex;align-items:center;justify-content:space-between;gap:28px;margin:0 0 24px;padding:26px 28px;border:1px solid rgba(213,171,80,.4);background:linear-gradient(135deg,#1a160d,#0e0e0e)}
+.payment-policy-card h3{font-family:Georgia,serif;font-size:2rem;font-weight:500;color:#f1d58b;margin:10px 0}
+.payment-policy-card p{max-width:780px;color:#bdb6aa;line-height:1.65;font-size:.88rem;margin:8px 0}
+.payment-policy-card p strong{color:#f1d58b}
+.cashapp-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;background:#00c244;color:#07140b;text-decoration:none;font-weight:850;border:1px solid #00c244}
+.cashapp-link:hover{background:#43e477}
+.floating-contact{position:fixed;right:22px;bottom:22px;z-index:120;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.contact-launch{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 19px;border:1px solid var(--gold2);border-radius:999px;background:var(--gold);color:#090909;font-weight:850;box-shadow:0 12px 35px rgba(0,0,0,.48)}
+.contact-launch:hover{background:var(--gold2);transform:translateY(-2px)}
+.contact-panel{width:min(390px,calc(100vw - 28px));max-height:min(78vh,720px);overflow:auto;padding:22px;background:#101010;border:1px solid rgba(213,171,80,.48);box-shadow:0 24px 80px rgba(0,0,0,.7);color:#f7f3e8}
+.contact-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.contact-panel-head h3{font-family:Georgia,serif;font-size:1.8rem;font-weight:500;margin:8px 0 0;color:#f1d58b}
+.contact-close{width:34px;height:34px;display:grid;place-items:center;background:#191919;border:1px solid rgba(255,255,255,.14);color:#eee}
+.contact-close svg{width:18px}
+.contact-intro{color:#aaa49a;font-size:.86rem;line-height:1.6;margin:12px 0 18px}
+.contact-form{display:grid;gap:12px}
+.contact-form label>span{margin-bottom:7px}
+.contact-form input,.contact-form textarea{width:100%;padding:12px;background:#080808;color:#f7f3e8;border:1px solid rgba(255,255,255,.14)}
+.contact-form textarea{resize:vertical}
+.contact-send{width:100%;min-height:46px}
+.contact-send:disabled{opacity:.65;cursor:wait}
+.contact-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important}
+.contact-result{display:block;margin:0;padding:12px;font-size:.8rem;line-height:1.5}
+.contact-result.success{background:#121b12;border:1px solid #456b42;color:#c7e6bd}
+.contact-result.error{background:#1b0d0d;border:1px solid #773434;color:#f0b4b4}
+.contact-result a{color:#f1d58b;text-decoration:underline}
+.contact-direct{display:flex;align-items:center;gap:8px;margin-top:15px;padding-top:13px;border-top:1px solid rgba(255,255,255,.1);color:#f1d58b;text-decoration:none;font-size:.82rem;overflow-wrap:anywhere}
+.contact-direct:hover{color:white}
+@media(max-width:640px){
+  .payment-policy-card{align-items:stretch;flex-direction:column;padding:20px;gap:16px}
+  .payment-policy-card h3{font-size:1.7rem}
+  .cashapp-link{width:100%}
+  .floating-contact{right:12px;bottom:12px}
+  .contact-panel{width:calc(100vw - 24px);max-height:75vh;padding:18px}
+  .contact-launch{min-height:50px;padding:0 16px}
+}
