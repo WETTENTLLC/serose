@@ -37,7 +37,5 @@ export const SEROSE_CONFIG = {
   contactPhone: '',
   instagram: '',
 
-  // Public PayPal client ID. Checkout remains disabled until pricing,
-  // deposits, refunds, and server-side order verification are finalized.
-  paypalClientId: 'BAAJ9kHlXUaEWT6JUhtSwJ79QPgF64n7UkLkhPvPLwx7IiC_Hf64fNT5Aw5rilQgPJ4jZNwRy7vFPcOGtQ',
+  // Payments are handled manually through Cash App: $Rlifestyle333.
 }
