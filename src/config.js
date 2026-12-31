@@ -31,6 +31,9 @@ export const SEROSE_CONFIG = {
 
   // Optional fallback contact details shown on the site.
   contactEmail: 'seroselifestyle@gmail.com',
+  // FormSubmit emails floating-widget inquiries to the contact inbox.
+  // The inbox owner must approve FormSubmit's first activation email before delivery is live.
+  contactFormEndpoint: 'https://formsubmit.co/ajax/seroselifestyle@gmail.com',
   contactPhone: '',
   instagram: '',
 
